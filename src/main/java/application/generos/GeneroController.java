@@ -1,12 +1,19 @@
 package application.generos;
 
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+
 
 @RestController
 @RequestMapping("/generos")
 public class GeneroController {
-
     @Autowired
     private GeneroService generoService;
 
@@ -21,8 +28,8 @@ public class GeneroController {
     }
 
     @PostMapping
-    public GeneroDTO insert(@RequestBody GeneroInsertDTO dados) {
-        return generoService.insert(dados);
+    public GeneroDTO insert(@RequestBody GeneroInsertDTO novoGenero) {
+        return generoService.insert(novoGenero);
     }
 
     @PutMapping("/{id}")
@@ -31,7 +38,7 @@ public class GeneroController {
     }
 
     @DeleteMapping("/{id}")
-    public void remove(@PathVariable long id) {
+    public void delete(@PathVariable long id) {
         generoService.delete(id);
     }
 }
